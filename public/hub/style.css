@@ -1,0 +1,23 @@
+:root{
+  --bg:#0b1d12; --panel:#123222; --border:#1b4d34; --text:#e8f1ec; --muted:#bcd2c8;
+  --primary:#165b3e; --accent:#f7d354;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+
+.hub-top{max-width:960px;margin:6vh auto 2vh;padding:0 16px}
+.hub-top h1{margin:0 0 8px;font-size:32px;letter-spacing:.3px}
+.sub{color:var(--muted);margin:0}
+
+.grid{max-width:960px;margin:0 auto;padding:16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.tile{display:grid;grid-template-rows:140px auto;background:var(--panel);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--text);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.tile:hover{outline:2px solid rgba(247,211,84,.35)}
+.tile.disabled{opacity:.6;pointer-events:auto}
+.tile-art{border-bottom:1px solid var(--border);border-radius:14px 14px 0 0}
+.tile-art.poker{background:radial-gradient(circle at 30% 30%, #1c7b55, #0e3f2a)}
+.tile-art.blackjack{background:radial-gradient(circle at 70% 30%, #203a6b, #0e203f)}
+.tile-body{padding:12px}
+.tile-body h3{margin:0 0 6px}
+.tile-body p{margin:0;color:var(--muted)}
+
+.hub-foot{max-width:960px;margin:10px auto 40px;padding:0 16px;color:var(--muted)}

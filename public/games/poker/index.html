@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Texas Hold'em (LAN & Online)</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- ======= MAIN MENU ======= -->
+  <div id="menuView" class="view active">
+    <div class="menu-card">
+      <h1>Texas Hold’em</h1>
+      <p class="sub">Play on local Wi-Fi or across the internet.</p>
+
+      <div class="menu-buttons">
+        <button id="goHost" class="btn-lg">Host Game</button>
+        <button id="goJoin" class="btn-lg outline">Join Game</button>
+      </div>
+
+      <div id="hostForm" class="menu-form hidden">
+        <h2>Host a Table</h2>
+        <div class="row"><label>Room Code</label><input id="hostRoomCode" placeholder="e.g. UARK" /></div>
+        <div class="row"><label>Your Name</label><input id="hostPlayerName" placeholder="Your name" /></div>
+        <div class="row two">
+          <div><label>Small Blind</label><input id="hostSB" type="number" value="10" /></div>
+          <div><label>Big Blind</label><input id="hostBB" type="number" value="20" /></div>
+        </div>
+        <div class="row"><label>Starting Chips</label><input id="hostStartChips" type="number" value="2000" /></div>
+        <div class="row">
+          <button id="hostCreate" class="btn-primary">Create & Enter</button>
+          <button id="hostCancel" class="btn-link">Back</button>
+        </div>
+      </div>
+
+      <div id="joinForm" class="menu-form hidden">
+        <h2>Join a Table</h2>
+        <div class="row"><label>Room Code</label><input id="joinRoomCode" placeholder="e.g. UARK" /></div>
+        <div class="row"><label>Your Name</label><input id="joinPlayerName" placeholder="Your name" /></div>
+        <div class="row">
+          <button id="joinEnter" class="btn-primary">Join & Enter</button>
+          <button id="joinCancel" class="btn-link">Back</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= TABLE VIEW ======= -->
+  <div id="tableView" class="view">
+    <!-- fixed-height top bar -->
+    <div class="topbar">
+      <div class="left-group">
+        <button id="openSettings" title="Settings / Menu" class="icon-btn">⚙️</button>
+        <button id="leaveRoom" class="icon-btn" title="Leave Room">🚪</button>
+        <button id="startBtn" class="btn-primary small-left">Start Game</button>
+      </div>
+      <div class="title">Texas Hold’em <span id="roomBadge" class="badge"></span></div>
+      <div class="right-group"></div>
+    </div>
+    <!-- Left chip rail (only visible in table view) -->
+    <!-- Bottom-left chip dock (only visible on table view) -->
+    <div id="chipDock" class="chip-dock">
+      <div class="chip-rail-head">Chips</div>
+      <div id="chipTrayLeft" class="chip-tray-horiz"><!-- buttons injected here --></div>
+    </div>
+
+
+    <!-- Stage (available area). Inside it we place a fixed-size canvas that scales -->
+    <div id="tableStage">
+      <div id="tableCanvas">
+        <div id="tableOval">
+          <!-- chip drawing layer (pot + seats + seat cards) -->
+          <div id="chipLayer"></div>
+
+          <div id="community">
+            <div id="board" class="board-cards"></div>
+            <div id="potWrap">
+              <div id="potChips" class="chip-pile"></div>
+              <div class="pot-text">Pot: <span id="pot">0</span></div>
+            </div>
+          </div>
+
+          <div id="seats"></div>
+          <div id="dealerBtn" class="dealer hidden">D</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===== My Cards (dock) ===== -->
+    <div id="myCardsDock" class="my-cards-dock hidden">
+      <div id="myCards" class="my-cards"></div>
+    </div>
+
+    <!-- bottom centered action bar -->
+    <div id="actionBar">
+      <div class="amount-box">
+        <span>Bet/Raise to:</span>
+        <input id="betAmt" type="number" value="0" />
+        <button id="amtClear" class="btn-link small">Clear</button>
+        <button id="amtDouble" class="btn-link small">×2</button>
+        <button id="amtAllIn" class="btn-link small">All-In</button>
+      </div>
+      <div class="actions">
+        <button data-action="fold"  class="btn-action danger">Fold</button>
+        <button data-action="check" class="btn-action">Check</button>
+        <button data-action="call"  class="btn-action">Call</button>
+        <button data-action="bet"   class="btn-action primary">Bet / Raise</button>
+        <button data-action="allin" class="btn-action primary outline">All-In</button>
+      </div>
+      <div class="extras">
+        <label class="toggle">
+          <input type="checkbox" id="showOnFoldChk" />
+          <span>Show on Fold</span>
+        </label>
+        <button id="showNow" class="btn-action outline small">Show Cards</button>
+      </div>
+    </div>
+
+    <!-- floating chat -->
+    <button id="toggleChat" class="fab">💬</button>
+    <div id="chatPanel" class="chat-panel hidden">
+      <div class="panel-head">
+        <div>Table Chat</div>
+        <button id="closeChat" class="icon-btn">✖</button>
+      </div>
+      <div id="chatBox" class="chat"></div>
+      <div class="chat-row">
+        <input id="chatInput" placeholder="message" />
+        <button id="chatSend">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= SETTINGS (includes CHIPS tab & CPU controls) ======= -->
+  <div id="settingsOverlay" class="overlay hidden">
+    <div class="overlay-card">
+      <div class="overlay-header">
+        <h3>Menu</h3>
+        <button id="closeSettings" class="icon-btn">✖</button>
+      </div>
+      <div class="overlay-body">
+        <p class="muted">Create or join a different table. Configure chips below.</p>
+        <div class="tabs">
+          <button id="tabHost"  class="tab active">Host</button>
+          <button id="tabJoin"  class="tab">Join</button>
+          <button id="tabChips" class="tab">Chips</button>
+        </div>
+
+        <div id="overlayHost" class="tabpanel">
+          <div class="row"><label>Room Code</label><input id="ovHostRoomCode" placeholder="e.g. UARK" /></div>
+          <div class="row"><label>Your Name</label><input id="ovHostPlayerName" placeholder="Your name" /></div>
+          <div class="row two">
+            <div><label>Small Blind</label><input id="ovHostSB" type="number" value="10" /></div>
+            <div><label>Big Blind</label><input id="ovHostBB" type="number" value="20" /></div>
+          </div>
+          <div class="row"><label>Starting Chips</label><input id="ovHostStartChips" type="number" value="2000" /></div>
+          <div class="row"><button id="ovHostCreate" class="btn-primary">Create & Switch</button></div>
+
+          <hr />
+          <h4>CPU Players</h4>
+          <div class="row">
+            <label>Difficulty</label>
+            <select id="cpuDifficulty">
+              <option value="easy">Easy</option>
+              <option value="normal" selected>Normal</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+          <div class="row">
+            <label>How many</label>
+            <input id="cpuCount" type="number" min="1" max="6" value="1" />
+          </div>
+          <div class="row">
+            <button id="addCpuBtn" class="btn-primary">Add CPU player(s)</button>
+          </div>
+          <div class="row">
+            <label>Remove CPU</label>
+            <select id="cpuRemoveSelect">
+              <option value="">(none)</option>
+            </select>
+            <button id="removeCpuBtn" class="btn-link">Remove</button>
+          </div>
+        </div>
+
+        <div id="overlayJoin" class="tabpanel hidden">
+          <div class="row"><label>Room Code</label><input id="ovJoinRoomCode" placeholder="e.g. UARK" /></div>
+          <div class="row"><label>Your Name</label><input id="ovJoinPlayerName" placeholder="Your name" /></div>
+          <div class="row"><button id="ovJoinEnter" class="btn-primary">Join & Switch</button></div>
+        </div>
+
+        <div id="overlayChips" class="tabpanel hidden">
+          <h4>Chip Denominations</h4>
+          <p class="muted">Enter comma-separated values (e.g. <code>1,5,25,100,500,1000</code>)</p>
+          <div class="row"><label>Custom Set</label><input id="chipSetInput" placeholder="1,5,25,100,500" /></div>
+          <div class="row">
+            <button id="applyChipSet" class="btn-primary">Apply</button>
+            <button id="autoScaleChips" class="btn-link">Auto-Scale</button>
+          </div>
+        </div>
+
+        <hr />
+        <div class="row"><button id="goBackToMainMenu" class="btn-link">Exit to Main Menu</button></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======= MODAL: Rejoin Choice ======= -->
+  <div id="rejoinModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="rejoinTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="rejoinTitle">Rejoin Seat</h3>
+        <button id="rejoinClose" class="icon-btn">✖</button>
+      </div>
+      <div class="modal-body">
+        <p id="rejoinText" class="muted">
+          We detected an offline seat from this device. Choose how to continue.
+        </p>
+      </div>
+      <div class="modal-actions">
+        <button id="rejoinUseExisting" class="btn-primary">Reclaim as <span id="rejoinExistingName"></span></button>
+        <button id="rejoinJoinNew" class="btn-action">Join as New (<span id="rejoinTypedName"></span>)</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
