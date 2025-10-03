@@ -30,8 +30,7 @@ app.use("/", express.static(path.join(__dirname, "public/hub"))); // default to 
 
 // --- Mount game namespaces
 import { registerPoker } from "./games/poker/server.js";
-// (Blackjack will be mounted later once you add its module)
-// import { registerBlackjack } from "./games/blackjack/server.js";
+import { registerBlackjack } from "./games/blackjack/server.js";
 
 registerPoker({
   // Give Poker its own Socket.IO namespace
@@ -39,7 +38,10 @@ registerPoker({
   app,
 });
 
-// registerBlackjack({ io: io.of("/blackjack"), app });
+registerBlackjack({ 
+  io: io.of("/blackjack"), 
+  app 
+});
 
 // --- Start
 server.listen(PORT, () => {

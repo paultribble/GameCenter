@@ -1,0 +1,113 @@
+/* Game container */
+.game-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Card styling */
+.hand {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    min-height: 120px;
+}
+
+.card {
+    width: 80px;
+    height: 120px;
+    background: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.2);
+}
+
+.card.red {
+    color: #d00;
+}
+
+.card.black {
+    color: #000;
+}
+
+/* Areas */
+.dealer-area, .player-area {
+    background: #277714;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: white;
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.score {
+    color: white;
+    font-size: 1.2em;
+    margin-top: 10px;
+}
+
+/* Controls */
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+button {
+    padding: 10px 20px;
+    font-size: 1.1em;
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background: #2c3e50;
+    color: white;
+    transition: background-color 0.3s;
+}
+
+button:hover:not(:disabled) {
+    background: #34495e;
+}
+
+button:disabled {
+    background: #95a5a6;
+    cursor: not-allowed;
+}
+
+/* Message display */
+.message {
+    font-size: 1.5em;
+    font-weight: bold;
+    padding: 15px;
+    margin: 20px 0;
+    border-radius: 5px;
+    display: none;
+}
+
+/* Responsive design */
+@media (max-width: 600px) {
+    .card {
+        width: 60px;
+        height: 90px;
+        font-size: 18px;
+    }
+    
+    .controls {
+        flex-wrap: wrap;
+    }
+    
+    button {
+        flex: 1 1 calc(50% - 10px);
+    }
+}
